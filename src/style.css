@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Default theme CSS vars ("R G B" triples) ----
+   Overwritten at runtime by the Theme action (POST https://vrp/Theme).
+   Defined here so the UI renders before a theme is applied. */
+:root {
+  --main: 120 38 255;
+  --mainText: 255 255 255;
+  --from: 8 2 18;
+  --to: 14 3 31;
+  --accept-letter: 255 255 255;
+  --accept-background: 44 193 74;
+  --accept-backgroundHover: 35 154 59;
+  --reject-letter: 255 255 255;
+  --reject-background: 226 60 60;
+  --reject-backgroundHover: 180 48 48;
+}
+
+/* ---- Responsive root font-size (rem-based scaling of the whole UI) ---- */
+:root {
+  font-size: 1rem;
+}
+
+@media screen and (max-height: 600px), screen and (max-width: 800px) {
+  :root { font-size: 0.3rem; }
+}
+@media screen and (min-width: 800px) and (min-height: 600px) {
+  :root { font-size: 0.425rem; }
+}
+@media screen and (min-width: 1000px) and (min-height: 700px) {
+  :root { font-size: 0.55rem; }
+}
+@media screen and (min-width: 1100px) and (min-height: 700px) {
+  :root { font-size: 0.6rem; }
+}
+@media screen and (min-width: 1300px) and (min-height: 700px) {
+  :root { font-size: 0.7rem; }
+}
+@media screen and (min-width: 1400px) and (min-height: 700px) {
+  :root { font-size: 0.75rem; }
+}
+@media screen and (min-width: 1600px) and (min-height: 800px) {
+  :root { font-size: 0.8rem; }
+}
+@media screen and (min-width: 1750px) and (min-height: 900px) {
+  :root { font-size: 0.9rem; }
+}
+@media screen and (min-width: 1850px) and (min-height: 1000px) {
+  :root { font-size: 1rem; }
+}
+
+/* ---- Global element rules ---- */
+* {
+  letter-spacing: 0.05em;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity));
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  height: 0.25rem;
+  width: 0.25rem;
+  margin-right: 1rem;
+}
+::-webkit-scrollbar-track {
+  background-color: rgb(var(--from) / 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--main));
+  border-radius: 9999px;
+}
+
+/* scrollbar-hide is also emitted by the plugin in tailwind.config.js;
+   kept here as a fallback / for parity with the original bundle. */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- Scoped fade transition (from the .vue component, data-v hash) ---- */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
