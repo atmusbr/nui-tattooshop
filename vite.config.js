@@ -11,9 +11,15 @@ export default defineConfig({
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
       "@assets": fileURLToPath(new URL("./src/assets", import.meta.url)),
-      "@components": fileURLToPath(new URL("./src/components", import.meta.url)),
-      "@composables": fileURLToPath(new URL("./src/composables", import.meta.url)),
-      "@directives": fileURLToPath(new URL("./src/directives", import.meta.url)),
+      "@components": fileURLToPath(
+        new URL("./src/components", import.meta.url),
+      ),
+      "@composables": fileURLToPath(
+        new URL("./src/composables", import.meta.url),
+      ),
+      "@directives": fileURLToPath(
+        new URL("./src/directives", import.meta.url),
+      ),
       "@icons": fileURLToPath(new URL("./src/icons", import.meta.url)),
       "@router": fileURLToPath(new URL("./src/router", import.meta.url)),
       "@stores": fileURLToPath(new URL("./src/stores", import.meta.url)),

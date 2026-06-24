@@ -1,5 +1,5 @@
 <script setup>
-import { bgIconPath } from "@assets/bodyParts.js"
+import { bgIconPath } from "@assets/bodyParts.js";
 </script>
 
 <template>

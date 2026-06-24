@@ -28,11 +28,27 @@ onMounted(() => {
       <div
         v-for="(item, idx) in store.shop[store.components[route.name].list]"
         :key="idx"
-        :class="['rounded aspect-square flex items-center justify-center cursor-pointer',
-                 [store.active[item.name] && store.active[item.name] == item.part
-                    ? (theme.grayscale ? 'bg-white text-black' : 'bg-main text-mainText')
-                    : 'transition-colors bg-from/40 ' + (theme.grayscale ? 'hover:bg-white hover:text-black' : 'hover:bg-main hover:text-mainText')]]"
-        @click="store.update(idx + 1, store.components[route.name].list, item.name, item.part)"
+        :class="[
+          'rounded aspect-square flex items-center justify-center cursor-pointer',
+          [
+            store.active[item.name] && store.active[item.name] == item.part
+              ? theme.grayscale
+                ? 'bg-white text-black'
+                : 'bg-main text-mainText'
+              : 'transition-colors bg-from/40 ' +
+                (theme.grayscale
+                  ? 'hover:bg-white hover:text-black'
+                  : 'hover:bg-main hover:text-mainText'),
+          ],
+        ]"
+        @click="
+          store.update(
+            idx + 1,
+            store.components[route.name].list,
+            item.name,
+            item.part,
+          )
+        "
       >
         {{ idx + 1 }}
       </div>

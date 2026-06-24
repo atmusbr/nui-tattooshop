@@ -15,18 +15,26 @@ const route = useRoute();
 const part = computed(() => bodyParts[props.to]);
 const isActive = computed(() => route.name == props.to);
 // active route shows the filled icon, otherwise the outline
-const nodes = computed(() => (isActive.value ? part.value.fill : part.value.line));
+const nodes = computed(() =>
+  isActive.value ? part.value.fill : part.value.line,
+);
 </script>
 
 <template>
   <router-link
     :to="{ name: to }"
-    :class="['w-16 h-16 min-w-16 min-h-16 rounded flex items-center justify-center',
-             [isActive
-                ? (theme.grayscale ? 'bg-white text-black' : 'bg-main text-mainText')
-                : (theme.grayscale
-                    ? 'bg-from/40 text-white transition-colors hover:bg-white hover:text-black'
-                    : 'bg-from/40 text-main transition-colors hover:bg-main hover:text-mainText')]]"
+    :class="[
+      'w-16 h-16 min-w-16 min-h-16 rounded flex items-center justify-center',
+      [
+        isActive
+          ? theme.grayscale
+            ? 'bg-white text-black'
+            : 'bg-main text-mainText'
+          : theme.grayscale
+            ? 'bg-from/40 text-white transition-colors hover:bg-white hover:text-black'
+            : 'bg-from/40 text-main transition-colors hover:bg-main hover:text-mainText',
+      ],
+    ]"
     @click="emit('click')"
   >
     <svg
