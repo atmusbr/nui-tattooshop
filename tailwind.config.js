@@ -36,9 +36,7 @@ export default {
         // .bg-default — gradiente de 3 camadas. As duas primeiras honram o
         // bg-opacity (default .9); a terceira é fixa em .25. rgb(var(--to)/0) a 60%.
         default:
-          "linear-gradient(to right, rgb(var(--from) / var(--tw-bg-opacity, .9)), rgb(var(--to) / 0) 60%)," +
-          "linear-gradient(to right, rgb(var(--from) / var(--tw-bg-opacity, .9)), rgb(var(--to) / 0) 60%)," +
-          "linear-gradient(to right, rgb(var(--from) / .25), rgb(var(--to) / 0) 60%)",
+          "linear-gradient(to right, rgb(var(--from) / var(--tw-bg-opacity, 0.9)), rgb(var(--to) / 0) 60%)",
         "shadow-circle":
           "radial-gradient(circle, rgb(var(--main)), rgb(var(--main) / 0) 75%)",
         "shadow-circle-grayscale":
