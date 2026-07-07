@@ -23,14 +23,15 @@ export default {
       colors: {
         main: "rgb(var(--main))",
         mainText: "rgb(var(--mainText))",
+        mainHover: "rgb(var(--mainHover))",
         from: "rgb(var(--from))",
         to: "rgb(var(--to))",
         "accept-letter": "rgb(var(--accept-letter))",
         "accept-background": "rgb(var(--accept-background))",
-        "accept-background-hover": "rgb(var(--accept-backgroundHover))",
+        "accept-backgroundHover": "rgb(var(--accept-backgroundHover))",
         "reject-letter": "rgb(var(--reject-letter))",
         "reject-background": "rgb(var(--reject-background))",
-        "reject-background-hover": "rgb(var(--reject-backgroundHover))",
+        "reject-backgroundHover": "rgb(var(--reject-backgroundHover))",
       },
       backgroundImage: {
         // .bg-default — gradiente de 3 camadas. As duas primeiras honram o

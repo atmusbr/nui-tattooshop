@@ -46,64 +46,65 @@ useKeyboard("Escape", () => {
 
 onMounted(() => {
   registerTheme({
-    main: { rgb: true, fromTo: true, grayscaleCheck: true, default: "#7826ff" },
+    main: {
+      rgb: true,
+      fromTo: true,
+      hover: true,
+      grayscaleCheck: true,
+      default: "#5865f2",
+    },
     mainText: { rgb: true, default: "#ffffff" },
-    "accept-letter": { rgb: true, default: "#ffffff" },
-    "accept-background": { rgb: true, hover: true, default: "#2cc14a" },
-    "reject-letter": { rgb: true, default: "#ffffff" },
-    "reject-background": { rgb: true, hover: true, default: "#e23c3c" },
     shadow: { variable: "shadow", default: true },
+    "accept-letter": { rgb: true, default: "#dcffe9" },
+    "accept-background": { rgb: true, hover: true, default: "#3fa466" },
+    "reject-letter": { rgb: true, default: "#ffe8e8" },
+    "reject-background": { rgb: true, hover: true, default: "#ad4443" },
   });
 });
 </script>
 
 <template>
-  <Transition name="fade">
-    <div
-      v-if="store.display"
-      :class="['flex items-center h-full p-16', { 'bg-default': theme.shadow }]"
-    >
-      <!-- 4 absolute background shapes (only when shadow) -->
+  <div class="size-full flex items-center justify-center">
+    <Transition name="fade">
       <div
-        v-if="theme.shadow"
-        class="absolute top-0 left-0 w-full h-full z-0 opacity-50 pointer-events-none"
+        v-if="store.display"
+        class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none"
       >
-        <BgIcon
-          :class="[
-            'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
-            [theme.grayscale ? 'text-white' : 'text-main'],
-          ]"
-        />
-        <div
-          :class="[
-            'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
-            [
+        <div class="opacity-50">
+          <BgIcon
+            :class="[
+              'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
+          />
+          <div
+            :class="[
+              'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
               theme.grayscale
                 ? 'bg-shadow-circle-grayscale'
                 : 'bg-shadow-circle',
-            ],
-          ]"
-        ></div>
-        <BgIcon
-          :class="[
-            'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
-            [theme.grayscale ? 'text-white opacity-50' : 'text-main'],
-          ]"
-        />
-        <div
-          :class="[
-            'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
-            [
+            ]"
+          ></div>
+          <BgIcon
+            :class="[
+              'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
+              theme.grayscale ? 'text-white opacity-50' : 'text-main',
+            ]"
+          />
+          <div
+            :class="[
+              'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
               theme.grayscale
                 ? 'bg-shadow-circle-grayscale'
                 : 'bg-shadow-circle',
-            ],
-          ]"
-        ></div>
+            ]"
+          ></div>
+        </div>
       </div>
-
-      <!-- W A S D X badge column + ROTACIONAR label -->
+    </Transition>
+    <Transition name="fade">
       <div
+        v-if="store.display"
         class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
       >
         <div class="flex items-center gap-2">
@@ -115,59 +116,63 @@ onMounted(() => {
         </div>
         <p class="drop-shadow-light text-sm tracking-[0.2em]">ROTACIONAR</p>
       </div>
-
-      <!-- body silhouette + router-view + action buttons -->
-      <div class="relative flex flex-col gap-6">
-        <div class="flex items-stretch gap-10">
-          <!-- body zone buttons -->
-          <div class="flex flex-col gap-6">
-            <div class="h-10"></div>
-            <BodyButton to="Head" @click="resetScroll" />
-            <BodyButton to="Torso" @click="resetScroll" />
-            <BodyButton to="RightArm" @click="resetScroll" />
-            <BodyButton to="LeftArm" @click="resetScroll" />
-            <BodyButton to="RightLeg" @click="resetScroll" />
-            <BodyButton to="LeftLeg" @click="resetScroll" />
+    </Transition>
+    <Transition name="fade-left">
+      <div
+        v-if="store.display"
+        :class="[
+          'absolute justify-center z-10 top-1/2 -translate-y-1/2 left-16 w-96 py-16 flex flex-col gap-6 h-full overflow-hidden',
+          { 'pointer-events-none': store.loading },
+        ]"
+      >
+        <div class="relative flex flex-col gap-6">
+          <div class="flex items-stretch gap-10">
+            <div class="flex flex-col gap-6">
+              <div class="h-10"></div>
+              <BodyButton to="Head" @click="resetScroll" />
+              <BodyButton to="Torso" @click="resetScroll" />
+              <BodyButton to="RightArm" @click="resetScroll" />
+              <BodyButton to="LeftArm" @click="resetScroll" />
+              <BodyButton to="RightLeg" @click="resetScroll" />
+              <BodyButton to="LeftLeg" @click="resetScroll" />
+            </div>
+            <div class="w-80 h-[35.5rem] overflow-hidden">
+              <router-view />
+            </div>
           </div>
-          <!-- page (current zone's tattoo grid) -->
-          <div class="w-80 h-[35.5rem] overflow-hidden">
-            <router-view />
+
+          <div class="flex items-stretch h-14 gap-6">
+            <button
+              :class="[
+                'flex-1 flex items-center justify-center font-medium relative rounded transition-colors tracking-widest bg-from/40',
+                [
+                  theme.grayscale
+                    ? 'text-white hover:bg-white hover:text-black'
+                    : 'hover:bg-main hover:text-mainText',
+                ],
+              ]"
+              @click="store.clean"
+            >
+              Limpar todas as tatuagens
+            </button>
           </div>
-        </div>
 
-        <!-- clean button -->
-        <div class="flex items-stretch h-14 gap-6">
-          <button
-            :class="[
-              'flex-1 flex items-center justify-center font-medium relative rounded transition-colors tracking-widest bg-from/40',
-              [
-                theme.grayscale
-                  ? 'text-white hover:bg-white hover:text-black'
-                  : 'hover:bg-main hover:text-mainText',
-              ],
-            ]"
-            @click="store.clean"
-          >
-            Limpar todas as tatuagens
-          </button>
-        </div>
-
-        <!-- cancel / save buttons -->
-        <div class="flex items-stretch h-14 gap-6">
-          <button
-            class="flex-1 flex items-center justify-center font-medium relative rounded transition-colors tracking-widest text-reject-letter bg-reject-background hover:bg-reject-background-hover"
-            @click="store.cancel"
-          >
-            Cancelar
-          </button>
-          <button
-            class="flex-1 flex items-center justify-center font-medium relative rounded transition-colors tracking-widest text-accept-letter bg-accept-background hover:bg-accept-background-hover"
-            @click="store.save"
-          >
-            Salvar
-          </button>
+          <div class="flex items-stretch h-14 gap-6">
+            <button
+              class="flex-1 flex items-center justify-center font-medium relative rounded transition-colors tracking-widest text-reject-letter bg-reject-background hover:bg-reject-backgroundHover"
+              @click="store.cancel"
+            >
+              Cancelar
+            </button>
+            <button
+              class="flex-1 flex items-center justify-center font-medium relative rounded transition-colors tracking-widest text-accept-letter bg-accept-background hover:bg-accept-backgroundHover"
+              @click="store.save"
+            >
+              Salvar
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-  </Transition>
+    </Transition>
+  </div>
 </template>

@@ -11,13 +11,13 @@
 import isBrowser from "@utils/isBrowser";
 
 if (import.meta.env.DEV && isBrowser()) {
-  const RESOURCE = "tattooshop";
+  const THEME_URL = "https://atmusbr.github.io/theme.json";
   const BACKGROUND_URL = "https://atmusbr.github.io/background-customize.jpg";
   const FAVICON_URL = "https://atmusbr.github.io/favicon.png";
 
   // 1) Stub do resource name (usado por fetchNui).
   if (typeof window.GetParentResourceName !== "function") {
-    window.GetParentResourceName = () => RESOURCE;
+    window.GetParentResourceName = () => "tattooshop";
   }
 
   // ---- catálogo fake ----
@@ -54,9 +54,22 @@ if (import.meta.env.DEV && isBrowser()) {
 
   // 2) Intercepta as chamadas NUI (https://(tattooshop|vrp|nui-fallback)/<action>).
   const realFetch = window.fetch.bind(window);
+  let themeCache = null;
+
+  const getTheme = async () => {
+    if (themeCache) return themeCache;
+    try {
+      const res = await realFetch(THEME_URL);
+      themeCache = await res.json();
+    } catch (err) {
+      console.warn("[mock] falha ao buscar theme.json, usando defaults", err);
+      themeCache = {};
+    }
+    return themeCache;
+  };
 
   const callbacks = {
-    Theme: () => mockTheme,
+    Theme: () => getTheme(),
     Update: (body) => {
       console.log("[mock] Update", body);
       return {};

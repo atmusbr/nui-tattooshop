@@ -2,28 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---- Default theme CSS vars ("R G B" triples) ----
-   Overwritten at runtime by the Theme action (POST https://vrp/Theme).
-   Defined here so the UI renders before a theme is applied. */
-:root {
-  --main: 120 38 255;
-  --mainText: 255 255 255;
-  --from: 8 2 18;
-  --to: 14 3 31;
-  --accept-letter: 255 255 255;
-  --accept-background: 44 193 74;
-  --accept-backgroundHover: 35 154 59;
-  --reject-letter: 255 255 255;
-  --reject-background: 226 60 60;
-  --reject-backgroundHover: 180 48 48;
-}
-
-/* ---- Responsive root font-size (rem-based scaling of the whole UI) ---- */
 :root {
   font-size: 1rem;
+  --main: 88 101 242;
+  --mainText: 255 255 255;
+  --mainHover: 70 80 193;
+  --from: 2 3 18;
+  --to: 3 5 31;
+  --accept-letter: 220 255 233;
+  --accept-background: 63 164 102;
+  --accept-backgroundHover: 50 131 81;
+  --reject-letter: 255 232 232;
+  --reject-background: 173 68 67;
+  --reject-backgroundHover: 138 54 53;
 }
 
-@media screen and (max-height: 600px), screen and (max-width: 800px) {
+/* Preludes em forma compacta (esbuild os emite verbatim → casa byte-a-byte). */
+@media screen and (max-width: 800px), screen and (max-height: 600px) {
   :root {
     font-size: 0.3rem;
   }
@@ -69,14 +64,20 @@
   }
 }
 
-/* ---- Global element rules ---- */
 * {
-  letter-spacing: 0.05em;
+  user-select: none;
+  letter-spacing: 0.025em;
   outline: 2px solid transparent;
   outline-offset: 2px;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  user-select: none;
+  --tw-ring-inset: inset;
+}
+
+* img {
+  pointer-events: none;
+}
+
+* input {
+  user-select: text;
 }
 
 html,
@@ -88,41 +89,62 @@ body,
 }
 
 body {
+  font-weight: 300;
   --tw-text-opacity: 1;
-  color: rgb(255 255 255 / var(--tw-text-opacity));
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
 }
 
-/* ---- Scrollbar ---- */
-::-webkit-scrollbar {
-  height: 0.25rem;
-  width: 0.25rem;
-  margin-right: 1rem;
-}
-::-webkit-scrollbar-track {
-  background-color: rgb(var(--from) / 0.4);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb {
-  background-color: rgb(var(--main));
-  border-radius: 9999px;
-}
-
-/* scrollbar-hide is also emitted by the plugin in tailwind.config.js;
-   kept here as a fallback / for parity with the original bundle. */
 .scrollbar-hide {
-  -ms-overflow-style: none;
   scrollbar-width: none;
 }
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
 
-/* ---- Scoped fade transition (from the .vue component, data-v hash) ---- */
+/* Fade simples (overlay de fundo) */
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.5s;
 }
 .fade-enter-from,
 .fade-leave-to {
+  opacity: 0;
+}
+
+/* Painel da lista (entra pela esquerda) */
+.fade-left-enter-active,
+.fade-left-leave-active {
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter,
+    backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.5s;
+}
+.fade-left-enter-from,
+.fade-left-leave-to {
+  --tw-translate-x: -100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  opacity: 0;
+}
+
+/* Zoom (reservado) */
+.zoom-enter-active,
+.zoom-leave-active {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.5s;
+  transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.zoom-enter-from,
+.zoom-leave-to {
+  --tw-scale-x: 0;
+  --tw-scale-y: 0;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
   opacity: 0;
 }
