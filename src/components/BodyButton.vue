@@ -4,6 +4,7 @@ import { useRoute } from "vue-router";
 import { useAppStore } from "@stores/app";
 import { theme } from "@stores/theme";
 import { bodyParts } from "@assets/bodyParts.js";
+import vTooltip from "@directives/tooltip";
 
 const props = defineProps({
   to: { type: String, required: true },
@@ -24,13 +25,15 @@ const nodes = computed(() =>
 
 <template>
   <router-link
+    v-tooltip="part.title || store.components[to].title"
     :to="{ name: to }"
-    class="flex items-center gap-2 group"
+    :aria-label="store.components[to].title"
+    class="group"
     @click="emit('click')"
   >
     <div
       :class="[
-        'size-10 min-w-10 rounded-md flex items-center justify-center transition-colors',
+        'size-12 min-w-12 rounded-md flex items-center justify-center transition-colors',
         isActive
           ? theme.grayscale
             ? 'bg-white text-from'
@@ -44,7 +47,7 @@ const nodes = computed(() =>
         width="24"
         height="24"
         :viewBox="part.viewBox"
-        class="size-6"
+        class="size-7"
         :fill="isActive ? 'currentColor' : 'none'"
         :stroke="isActive ? undefined : 'currentColor'"
         :stroke-width="isActive ? undefined : '1'"
@@ -65,13 +68,5 @@ const nodes = computed(() =>
         </template>
       </svg>
     </div>
-    <p
-      :class="[
-        'drop-shadow-light transition-colors',
-        { 'text-white/60 group-hover:text-white': !isActive },
-      ]"
-    >
-      {{ store.components[to].title }}
-    </p>
   </router-link>
 </template>

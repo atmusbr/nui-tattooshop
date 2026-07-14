@@ -45,6 +45,16 @@ const markImageFailed = (url) => {
   failedImages.value = next;
 };
 
+const toggleModel = (item, index) => {
+  store.focusedIndex = index;
+  store.update(
+    index + 1,
+    store.components[route.name].list,
+    item.name,
+    item.part,
+  );
+};
+
 watch(
   () => route.name,
   () => (failedImages.value = new Set()),
@@ -80,24 +90,20 @@ onMounted(() => {
         v-for="(item, idx) in store.shop[store.components[route.name].list]"
         :key="idx"
         :aria-label="`Tatuagem ${idx + 1}`"
+        :data-model-index="idx"
         :class="[
           'group relative aspect-square overflow-hidden rounded-md border bg-from/60 transition-all',
-          [
-            store.active[item.name] && store.active[item.name] == item.part
+          idx === store.focusedIndex
+            ? theme.grayscale
+              ? 'border-white ring-2 ring-white'
+              : 'border-main ring-2 ring-main'
+            : store.active[item.name] && store.active[item.name] == item.part
               ? theme.grayscale
-                ? 'border-white ring-2 ring-white'
-                : 'border-main ring-2 ring-main'
+                ? 'border-white/70 ring-1 ring-white/70'
+                : 'border-main/70 ring-1 ring-main/70'
               : 'border-white/10 hover:border-white/40',
-          ],
         ]"
-        @click="
-          store.update(
-            idx + 1,
-            store.components[route.name].list,
-            item.name,
-            item.part,
-          )
-        "
+        @click="toggleModel(item, idx)"
       >
         <img
           v-if="isImageAvailable(imageFor(item, idx))"
@@ -140,12 +146,5 @@ onMounted(() => {
         </span>
       </button>
     </div>
-
-    <button
-      class="h-12 shrink-0 rounded-md border border-white/10 bg-from/60 text-white/60 transition-colors hover:border-white/30 hover:text-white"
-      @click="store.clean"
-    >
-      Limpar todas as tatuagens
-    </button>
   </div>
 </template>

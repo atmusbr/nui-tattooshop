@@ -168,6 +168,22 @@ body {
   opacity: 0;
 }
 
+/* Troca interna do catálogo, recortada pelo container em App.vue */
+.catalog-fade-left-enter-active,
+.catalog-fade-left-leave-active {
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.5s;
+}
+.catalog-fade-left-enter-from,
+.catalog-fade-left-leave-to {
+  --tw-translate-x: -100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+    rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+    scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+  opacity: 0;
+}
+
 /* Zoom (reservado) */
 .zoom-enter-active,
 .zoom-leave-active {

@@ -16,6 +16,7 @@ export const useAppStore = defineStore("app", {
   state: () => ({
     display: false,
     grid: null,
+    focusedIndex: 0,
     shop: {},
     active: {},
     components: {
