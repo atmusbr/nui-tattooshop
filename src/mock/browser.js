@@ -24,12 +24,31 @@ if (import.meta.env.DEV && isBrowser()) {
   // shop[listKey] = array de itens; cada item tem { name, part, id, type }.
   // O Page lê store.shop[components[route.name].list] e usa item.name / item.part
   // (active é indexado por item.name; active[name] === part marca como aplicado).
+  const createMockThumbnail = (code, index) => {
+    const hue = (index * 19 + code.length * 31) % 360;
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="hsl(${hue} 22% 42%)"/>
+            <stop offset="1" stop-color="hsl(${hue} 28% 16%)"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="150" fill="url(#bg)"/>
+        <circle cx="60" cy="48" r="23" fill="rgba(255,255,255,.22)"/>
+        <path d="M21 142c3-39 17-61 39-61s36 22 39 61" fill="rgba(255,255,255,.18)"/>
+        <path d="M25 25h70" stroke="rgba(255,255,255,.14)" stroke-width="2"/>
+      </svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  };
+
   const makeItems = (listKey, count) =>
     Array.from({ length: count }, (_, i) => ({
       id: i + 1,
       type: listKey,
       name: `${listKey}_${i + 1}`,
       part: `${listKey}_part_${i + 1}`,
+      images: createMockThumbnail(listKey, i + 1),
     }));
 
   const mockShop = {

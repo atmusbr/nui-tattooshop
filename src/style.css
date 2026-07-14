@@ -101,6 +101,43 @@ body {
   display: none;
 }
 
+.scrollbar-custom-grayscale::-webkit-scrollbar,
+.scrollbar-custom::-webkit-scrollbar {
+  width: 0.25rem;
+}
+.scrollbar-custom-grayscale::-webkit-scrollbar-track,
+.scrollbar-custom::-webkit-scrollbar-track {
+  border-radius: 9999px;
+  background-color: rgb(var(--from) / 0.5);
+}
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgb(var(--main));
+}
+.scrollbar-custom-grayscale::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgb(255 255 255);
+}
+
+.fade-down-enter-active,
+.fade-down-leave-active,
+.fade-right-enter-active,
+.fade-right-leave-active {
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.5s;
+}
+.fade-down-enter-from,
+.fade-down-leave-to {
+  transform: translate(-50%, 100%);
+  opacity: 0;
+}
+.fade-right-enter-from,
+.fade-right-leave-to {
+  transform: translate(100%, -50%);
+  opacity: 0;
+}
+
 /* Fade simples (overlay de fundo) */
 .fade-enter-active,
 .fade-leave-active {

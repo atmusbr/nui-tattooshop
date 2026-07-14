@@ -5,9 +5,8 @@ import { theme } from "@stores/theme";
 import registerTheme from "@utils/registerTheme";
 import { useNuiEvent } from "@composables/useNuiEvent";
 import { useKeyboard } from "@composables/useKeyboard";
-import KeyHint from "@components/KeyHint.vue";
 import BodyButton from "@components/BodyButton.vue";
-import BgIcon from "@components/BgIcon.vue";
+import Scribble from "@components/Scribble.vue";
 
 const store = useAppStore();
 
@@ -67,28 +66,16 @@ onMounted(() => {
   <div class="size-full flex items-center justify-center">
     <Transition name="fade">
       <div
-        v-if="store.display"
+        v-if="store.display && theme.shadow"
         class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none"
       >
         <div class="opacity-50">
-          <BgIcon
-            :class="[
-              'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
-              theme.grayscale ? 'text-white' : 'text-main',
-            ]"
-          />
           <div
             :class="[
               'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
               theme.grayscale
                 ? 'bg-shadow-circle-grayscale'
                 : 'bg-shadow-circle',
-            ]"
-          ></div>
-          <BgIcon
-            :class="[
-              'absolute -top-[29.5rem] -left-[25rem] w-[50rem] h-[50rem]',
-              theme.grayscale ? 'text-white opacity-50' : 'text-main',
             ]"
           />
           <div
@@ -98,80 +85,118 @@ onMounted(() => {
                 ? 'bg-shadow-circle-grayscale'
                 : 'bg-shadow-circle',
             ]"
-          ></div>
+          />
+          <Scribble
+            :class="[
+              'absolute -bottom-[14.5rem] -right-[12rem] w-[50rem] h-[50rem] opacity-5',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
+          />
+          <div
+            :class="[
+              'absolute -bottom-[15rem] -right-[8.25rem] w-[46rem] h-[45rem] opacity-40',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
+            ]"
+          />
+          <Scribble
+            :class="[
+              'absolute -bottom-[12.5rem] -right-[5.75rem] w-[36rem] h-[35rem]',
+              theme.grayscale ? 'text-white opacity-50' : 'text-main',
+            ]"
+          />
+          <div
+            :class="[
+              'absolute -bottom-[20.5rem] -right-[17.5rem] w-[60rem] h-[60rem] opacity-20',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
+            ]"
+          />
         </div>
       </div>
     </Transition>
-    <Transition name="fade">
+
+    <Transition name="fade-down">
       <div
         v-if="store.display"
-        class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
+        :class="[
+          'absolute bottom-10 left-1/2 -translate-x-1/2 z-50 flex items-center gap-4',
+          { 'pointer-events-none opacity-50': store.loading },
+        ]"
       >
-        <div class="flex items-center gap-2">
-          <KeyHint>W</KeyHint>
-          <KeyHint>A</KeyHint>
-          <KeyHint>S</KeyHint>
-          <KeyHint>D</KeyHint>
-          <KeyHint>X</KeyHint>
-        </div>
-        <p class="drop-shadow-light text-sm tracking-[0.2em]">ROTACIONAR</p>
+        <button
+          class="w-40 rounded-md p-4 transition-colors font-medium text-reject-letter bg-reject-background hover:bg-reject-backgroundHover"
+          @click="store.cancel"
+        >
+          Cancelar
+        </button>
+        <button
+          class="w-40 rounded-md p-4 transition-colors font-medium text-accept-letter bg-accept-background hover:bg-accept-backgroundHover"
+          @click="store.save"
+        >
+          Salvar
+        </button>
       </div>
     </Transition>
+
     <Transition name="fade-left">
       <div
         v-if="store.display"
         :class="[
-          'absolute justify-center z-10 top-1/2 -translate-y-1/2 left-16 w-96 py-16 flex flex-col gap-6 h-full overflow-hidden',
+          'absolute top-1/2 -translate-y-1/2 left-16 py-16 z-50 w-96 flex flex-col items-start gap-6',
           { 'pointer-events-none': store.loading },
         ]"
       >
-        <div class="relative flex flex-col gap-6">
-          <div class="flex items-stretch gap-10">
-            <div class="flex flex-col gap-6">
-              <div class="h-10"></div>
-              <BodyButton to="Head" @click="resetScroll" />
-              <BodyButton to="Torso" @click="resetScroll" />
-              <BodyButton to="RightArm" @click="resetScroll" />
-              <BodyButton to="LeftArm" @click="resetScroll" />
-              <BodyButton to="RightLeg" @click="resetScroll" />
-              <BodyButton to="LeftLeg" @click="resetScroll" />
-            </div>
-            <div class="w-80 h-[35.5rem] overflow-hidden">
-              <router-view />
-            </div>
-          </div>
+        <BodyButton to="Head" @click="resetScroll" />
+        <BodyButton to="Torso" @click="resetScroll" />
+        <BodyButton to="RightArm" @click="resetScroll" />
+        <BodyButton to="LeftArm" @click="resetScroll" />
+        <BodyButton to="RightLeg" @click="resetScroll" />
+        <BodyButton to="LeftLeg" @click="resetScroll" />
+      </div>
+    </Transition>
 
-          <div class="flex items-stretch h-14 gap-6">
-            <button
-              :class="[
-                'flex-1 flex items-center justify-center font-medium relative rounded transition-colors tracking-widest bg-from/40',
-                [
-                  theme.grayscale
-                    ? 'text-white hover:bg-white hover:text-black'
-                    : 'hover:bg-main hover:text-mainText',
-                ],
-              ]"
-              @click="store.clean"
-            >
-              Limpar todas as tatuagens
-            </button>
-          </div>
-
-          <div class="flex items-stretch h-14 gap-6">
-            <button
-              class="flex-1 flex items-center justify-center font-medium relative rounded transition-colors tracking-widest text-reject-letter bg-reject-background hover:bg-reject-backgroundHover"
-              @click="store.cancel"
-            >
-              Cancelar
-            </button>
-            <button
-              class="flex-1 flex items-center justify-center font-medium relative rounded transition-colors tracking-widest text-accept-letter bg-accept-background hover:bg-accept-backgroundHover"
-              @click="store.save"
-            >
-              Salvar
-            </button>
-          </div>
+    <Transition name="fade-right">
+      <div
+        v-if="store.display"
+        :class="[
+          'absolute top-1/2 -translate-y-1/2 right-16 py-16 z-50 w-[28rem] h-full',
+          { 'pointer-events-none': store.loading },
+        ]"
+      >
+        <div class="h-full relative">
+          <router-view v-slot="{ Component }">
+            <Transition name="fade-right">
+              <component
+                :is="Component"
+                :key="$route.name"
+                class="absolute top-1/2 -translate-y-1/2 left-0 w-full h-full max-h-full overflow-hidden pr-4"
+              />
+            </Transition>
+          </router-view>
         </div>
+      </div>
+    </Transition>
+
+    <Transition name="fade-down">
+      <div
+        v-if="store.display"
+        class="absolute bottom-10 left-16 flex flex-col items-start gap-3"
+      >
+        <div
+          class="px-2 flex items-center gap-6 font-extrabold drop-shadow-light"
+        >
+          <span>W</span>
+          <span>A</span>
+          <span>S</span>
+          <span>D</span>
+          <span>X</span>
+        </div>
+        <p class="drop-shadow-light text-sm tracking-[0.15em]">
+          ROTACIONAR · MÃOS AO ALTO
+        </p>
       </div>
     </Transition>
   </div>

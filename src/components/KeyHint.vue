@@ -2,7 +2,7 @@
 
 <template>
   <div
-    class="w-8 h-8 text-sm flex items-center justify-center bg-from/40 rounded font-extrabold"
+    class="size-8 text-sm flex items-center justify-center bg-from/50 rounded font-extrabold"
   >
     <slot />
   </div>
