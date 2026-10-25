@@ -15,6 +15,7 @@ import fetchNui from "@utils/fetchNui";
 export const useAppStore = defineStore("app", {
   state: () => ({
     display: false,
+    cameraBlocked: false,
     grid: null,
     shop: {},
     active: {},
@@ -59,7 +60,10 @@ export const useAppStore = defineStore("app", {
       this.display = false;
     },
     rotate(direction) {
-      fetchNui("Rotate", { direction });
+      if (!this.display || this.cameraBlocked) return;
+      fetchNui("Rotate", { direction }).catch((error) => {
+        console.error("Falha ao mover câmera", error);
+      });
     },
     handsUp() {
       fetchNui("HandsUp");
